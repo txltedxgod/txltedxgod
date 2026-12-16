@@ -13,37 +13,26 @@
   <a href="README.uk.md">Українська</a>
 </p>
 
----
+I build desktop tools and collaborative apps. Two details I care about are easy to miss. In Dota Coach, you can review the seconds around an item choice. In SyncSpace, two people can move notes on the same board at once.
 
-I’m **txltedxgod**. I build tools for people and the systems behind them — from collaborative web apps and Windows overlays to search engines, storage servers, and API gateways.
+## Tools I use
 
-I like working on both sides of the screen. A shared whiteboard is a good example: I care about how a note feels under the cursor when you drag it, and what happens underneath when two people edit the same object at the same time. That curiosity is what connects my work across Python, Rust, C++, TypeScript, and C#.
+**[Dota Coach](https://github.com/txltedxgod/DotaCoach)** · C# · WPF<br>
+Review a match through the decisions you made. A Windows overlay suggests items and saves the moments around each decision.
 
-## Selected work
+**[SyncSpace](https://github.com/txltedxgod/syncspace-crdt)** · TypeScript<br>
+Move a note on a shared board. A CRDT reconciles simultaneous edits, and a spatial index tracks what’s in view.
 
-### [DotaCoach](https://github.com/txltedxgod/DotaCoach)
-A lightweight Windows companion and WPF overlay for Dota 2. It listens to Valve's local Game State Integration (GSI) HTTP payloads to surface contextual item builds, lane alerts, and post-match timeline reviews without reading game memory.
+**[DocAssist](https://github.com/txltedxgod/docassist)** · Python · PostgreSQL<br>
+Ask a question about a document and follow the answer back to the passage it came from.
 
-### [SyncSpace](https://github.com/txltedxgod/syncspace-crdt)
-A real-time collaborative infinite canvas in TypeScript. Concurrent edits converge deterministically via a Last-Write-Wins Element-Set CRDT with Lamport timestamps, paired with QuadTree spatial indexing for smooth viewport queries.
+## Search and infrastructure
 
-### [Lumi](https://github.com/txltedxgod/lumi)
-A personal habit and goal tracker built with zero external runtime dependencies in HTML, CSS, and ES6 modules. Tracks streaks, heatmaps, and inline SVG progress rings locally in `localStorage` with light and dark themes.
+**[RAG Fusion Engine](https://github.com/txltedxgod/rag-fusion-engine)** · Python<br>
+Compare keyword and vector search results, combine their rankings and rerank the most relevant passages.
 
-### [DocAssist](https://github.com/txltedxgod/docassist)
-An asynchronous RAG assistant over personal documents built with FastAPI, SQLAlchemy 2.0, and PostgreSQL `pgvector`. Features background chunk ingestion, Server-Sent Events (SSE) token streaming with source citations, and an `aiogram` Telegram bot sharing the same backend.
+**[Zenith Gateway](https://github.com/txltedxgod/zenith-gateway)** · Rust<br>
+Route HTTP requests through a gateway that checks permissions and limits traffic before forwarding each request.
 
-### [Zenith Gateway](https://github.com/txltedxgod/zenith-gateway)
-An asynchronous HTTP API gateway and WAF in Rust using Tokio and Axum. Implements lock-free rate limiting via atomic compare-and-swap token buckets alongside JWT RBAC policy checks.
-
-### [RAG Fusion Engine](https://github.com/txltedxgod/rag-fusion-engine)
-A hybrid retrieval pipeline in Python combining dense embeddings and Okapi BM25+ lexical search through Reciprocal Rank Fusion (`1 / (k + rank)`), multi-query expansion, and cross-encoder reranking.
-
-### [TurboKV](https://github.com/txltedxgod/turbokv)
-An in-memory key-value store in C++17 with TTL expiration, a custom length-prefixed TCP protocol, and a binary Write-Ahead Log (`SET` / `DEL` / `CLEAR`) replayed on startup for crash recovery.
-
----
-
-<p align="center">
-  <sub>txltedxgod. · <a href="https://prosefy.me/">prosefy.me</a></sub>
-</p>
+**[TurboKV](https://github.com/txltedxgod/turbokv)** · C++<br>
+A key-value store that keeps data in memory and replays its write log after a restart.
