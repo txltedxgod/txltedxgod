@@ -15,35 +15,34 @@
 
 ---
 
-Я розробляю бекенд-сервіси, пошукові RAG-пайплайни, а також десктопні й веб-інструменти на Python, Rust, C++, TypeScript та C#. У моїх проєктах поєднуються низькорівневі сховища й мережеві шлюзи, сервіси роботи з документами та прикладні інтерфейси.
+Я **txltedxgod**. Створюю інструменти для людей і системи, на яких вони працюють — від спільних вебзастосунків та оверлеїв для Windows до пошукових рушіїв, сховищ даних і API-шлюзів.
+
+Мені цікаво працювати по обидва боки екрана. Візьмімо спільну дошку: для мене важливо, як рухається нотатка під курсором, коли її перетягуєш, і що відбувається під капотом, коли двоє людей одночасно змінюють один об’єкт. Саме цей інтерес поєднує мої проєкти на Python, Rust, C++, TypeScript та C#.
 
 ## Вибрані проєкти
 
-| Проєкт | Напрям | Завдання та технічна деталь |
-| :--- | :--- | :--- |
-| **[DotaCoach](https://github.com/txltedxgod/DotaCoach)** | Десктоп · C# / WPF | Оверлей для Windows у Dota 2, що отримує стан матчу через локальний HTTP-протокол Game State Integration (GSI) і підказує збірки без читання пам'яті гри. |
-| **[syncspace-crdt](https://github.com/txltedxgod/syncspace-crdt)** | Real-time · TypeScript | Спільне нескінченне полотно, де одночасні правки зводяться через LWW-Element-Set CRDT із логічним годинником Лампорта та просторовим індексом QuadTree. |
-| **[docassist](https://github.com/txltedxgod/docassist)** | Прикладний AI · Python | Асинхронний RAG-асистент над PostgreSQL `pgvector` із фоновою індексацією документів, SSE-стрімінгом відповідей і Telegram-інтерфейсом на `aiogram`. |
-| **[zenith-gateway](https://github.com/txltedxgod/zenith-gateway)** | Системи · Rust | API-шлюз і WAF на Tokio та Axum, що використовує lock-free token bucket на атомарних операціях compare-and-swap разом із перевіркою JWT. |
-| **[rag-fusion-engine](https://github.com/txltedxgod/rag-fusion-engine)** | Пошук · Python | Гібридний пошуковий пайплайн, який поєднує векторний пошук і Okapi BM25+ через Reciprocal Rank Fusion (`1 / (k + rank)`) із переранжуванням. |
-| **[turbokv](https://github.com/txltedxgod/turbokv)** | Сховища · C++17 | In-memory key-value сервер із TTL, власним TCP-протоколом та бінарним Write-Ahead Log (`SET` / `DEL` / `CLEAR`) для відновлення після збою. |
-| **[lumi](https://github.com/txltedxgod/lumi)** | Фронтенд · Vanilla JS | Трекер звичок і цілей без зовнішніх залежностей на чистому HTML, CSS та ES6-модулях із `localStorage`, SVG-індикаторами та світлою/темною темами. |
+### [DotaCoach](https://github.com/txltedxgod/DotaCoach)
+Легкий компаньйон для Windows і WPF-оверлей для Dota 2. Отримує стан матчу через локальний HTTP-протокол Game State Integration (GSI) від Valve, підказує ситуативні предмети й будує розбір матчу без читання пам’яті гри.
 
-## Чим відрізняються проєкти
+### [SyncSpace](https://github.com/txltedxgod/syncspace-crdt)
+Нескінченне полотно для спільної роботи в реальному часі на TypeScript. Одночасні правки детерміновано зводяться через LWW-Element-Set CRDT із логічним годинником Лампорта та просторовим індексом QuadTree для швидкого рендерингу.
 
-- **Системи та сховища (`turbokv`, `zenith-gateway`)** — фокус на контролі пам'яті, примітивах конкурентності та роботі на рівні мережевих протоколів у C++17 і Rust.
-- **Прикладний AI (`docassist`, `rag-fusion-engine`)** — фокус на нарізці документів, гібридному ранжуванні та стрімінгу відповідей через FastAPI й `pgvector`.
-- **Інтерактивні застосунки (`DotaCoach`, `syncspace-crdt`, `lumi`)** — фокус на чуйному інтерфейсі, синхронізації локального стану та зручній візуальній ергономіці.
+### [Lumi](https://github.com/txltedxgod/lumi)
+Персональний трекер звичок і цілей без жодних зовнішніх runtime-залежностей на чистому HTML, CSS та ES6-модулях. Зберігає серії, теплову карту та SVG-кільця прогресу локально в `localStorage` зі світлою й темною темами.
+
+### [DocAssist](https://github.com/txltedxgod/docassist)
+Асинхронний RAG-асистент для роботи з документами на FastAPI, SQLAlchemy 2.0 та PostgreSQL `pgvector`. Підтримує фонову індексацію фрагментів, SSE-стрімінг відповідей із посиланнями на джерела та Telegram-бота на `aiogram`.
+
+### [Zenith Gateway](https://github.com/txltedxgod/zenith-gateway)
+Асинхронний HTTP API-шлюз і WAF на Rust із використанням Tokio та Axum. Реалізує lock-free обмеження частоти запитів через атомарні token bucket (compare-and-swap) і перевірку політик JWT RBAC.
+
+### [RAG Fusion Engine](https://github.com/txltedxgod/rag-fusion-engine)
+Гібридний пошуковий пайплайн на Python, що поєднує векторний пошук і лексичний Okapi BM25+ через Reciprocal Rank Fusion (`1 / (k + rank)`), розширення запитів і переранжування cross-encoder.
+
+### [TurboKV](https://github.com/txltedxgod/turbokv)
+In-memory сховище ключів і значень на C++17 із підтримкою TTL, власним TCP-протоколом та бінарним Write-Ahead Log (`SET` / `DEL` / `CLEAR`), який відтворюється під час запуску для відновлення після збою.
 
 ---
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-contribution-grid-snake.svg" />
-    <img alt="Графік активності контрибуцій" src="assets/github-contribution-grid-snake.svg" width="100%" />
-  </picture>
-</div>
 
 <p align="center">
   <sub>txltedxgod. · <a href="https://prosefy.me/">prosefy.me</a></sub>
