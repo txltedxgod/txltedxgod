@@ -1,0 +1,38 @@
+name: Profile Assets Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SVG banners and README links
+        run: |
+          python3 - <<'EOF'
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          for svg in ["assets/banner.svg", "assets/banner-light.svg", "assets/banner-dark.svg"]:
+              p = Path(svg)
+              assert p.exists(), f"Missing {svg}"
+              ET.parse(p)
+
+          for doc in ["README.md", "README.uk.md"]:
+              p = Path(doc)
+              assert p.exists(), f"Missing {doc}"
+              text = p.read_text(encoding="utf-8")
+              assert len(text.strip()) > 200, f"{doc} looks empty"
+              for match in re.findall(r'(?:src|srcset|href)="([^"]+)"', text):
+                  if match.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target = Path(match.split("#")[0])
+                  assert target.exists(), f"Broken local reference {match} in {doc}"
+          print("All profile banners and README references are valid.")
+          EOF
